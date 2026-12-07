@@ -3,112 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YFouassi — Applications Windows et Android</title>
-<meta name="description" content="YFouassi conçoit des applications simples et fiables pour Windows et Android : YPass, YLic, Y Serveur et YDep.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>YFouassi — Developer</title>
+<meta name="description" content="YFouassi conçoit des applications Windows et Android : YPass, YLic, Y Serveur et YDep. Building solutions. Solving problems. Creating value.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
 <style>
-  :root {
-    --bg: #f6f7f9; --card: #fff; --text: #16181d; --muted: #5d6470; --line: #e3e6eb;
-    --accent: #2f5fe8; --accent-ink: #fff; --chip: #eef1f6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1115; --card: #171a21; --text: #eceef2; --muted: #9aa2ae; --line: #262a33; --accent: #6b8cff; --accent-ink: #0b0d12; --chip: #20242d; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
-  .brand img { width: 32px; height: 32px; }
-  nav .links { display: flex; gap: 22px; font-size: 15px; }
-  nav .links a { text-decoration: none; color: var(--muted); }
-  nav .links a:hover { color: var(--text); }
-  .hero { padding: 64px 0 56px; }
-  .hero h1 { font-size: clamp(32px, 5.5vw, 54px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; max-width: 16ch; }
-  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 30px; max-width: 56ch; }
+  /* Accueil */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 104px; }
+  .hero .wrap { display: grid; gap: 56px; align-items: center; }
+  @media (min-width: 940px) { .hero .wrap { grid-template-columns: 1.08fr .92fr; } }
+  .hero .label { color: var(--accent); }
+  .hero h1 { font: 700 clamp(38px, 6vw, 60px)/1.06 var(--display); letter-spacing: -.035em; margin: 22px 0 24px; }
+  .hero h1 span { display: block; }
+  .hero h1 .grad { background: linear-gradient(45deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 18px; color: var(--ink-muted); max-width: 50ch; margin: 0 0 34px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 20px; border: 1px solid var(--line); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.07); }
-  .btn:focus-visible, nav a:focus-visible, .app:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  h2.section { font-size: 26px; letter-spacing: -.02em; margin: 0 0 6px; }
-  .lead { color: var(--muted); margin: 0 0 26px; }
-  .grid { display: grid; gap: 16px; }
-  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
-  .app { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; transition: border-color .15s, transform .15s; }
-  .app:hover { border-color: var(--accent); transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover { transform: none; } }
-  .app img { width: 60px; height: 60px; border-radius: 15px; flex: none; }
-  .app h3 { margin: 0; font-size: 19px; }
-  .app .plat { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-  .app p { margin: 0; color: var(--muted); font-size: 15px; }
-  .features { display: grid; gap: 16px; margin-top: 72px; }
-  @media (min-width: 720px) { .features { grid-template-columns: repeat(3, 1fr); } }
-  .features div { border-top: 2px solid var(--accent); padding-top: 14px; }
-  .features h3 { margin: 0 0 6px; font-size: 17px; }
-  .features p { margin: 0; color: var(--muted); font-size: 15px; }
-  section { padding-top: 24px; }
-  footer { margin-top: 80px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  .watermark { position: absolute; right: -90px; top: -40px; width: 520px; opacity: .07; pointer-events: none; }
+  @media (max-width: 939px) { .watermark { display: none; } }
+
+  /* Éditeur « YF Night » : toujours sombre, comme une capture de code */
+  .editor { background: #0D1117; border: 1px solid #30363D; border-radius: 16px; box-shadow: 0 30px 80px -30px rgba(30,144,255,.35); overflow: hidden; color: #F5F7FA; }
+  .editor .bar { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid #30363D; background: #161B22; }
+  .editor .bar i { width: 11px; height: 11px; border-radius: 50%; background: #30363D; }
+  .editor .bar span { margin-left: 10px; font: 500 12px var(--mono); color: #8B949E; }
+  .editor pre { margin: 0; padding: 22px 22px 26px; font: 500 13.5px/1.85 var(--mono); overflow-x: auto; counter-reset: l; }
+  .editor code > span { display: inline; }
+  .editor code > span::before { counter-increment: l; content: counter(l); display: inline-block; width: 2ch; margin-right: 18px; text-align: right; color: #30363D; }
+  .k { color: #1E90FF; } .f { color: #00D4FF; } .s { color: #9ECBFF; } .c { color: #8B949E; }
+  .caret { display: inline-block; width: .6ch; height: 1.1em; vertical-align: -3px; background: #00D4FF; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  section { padding-top: 104px; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 36px; }
+  .head h2 { font: 600 clamp(28px, 3.4vw, 40px)/1.15 var(--display); letter-spacing: -.025em; margin: 14px 0 0; }
+  .head p { margin: 0; color: var(--ink-muted); max-width: 44ch; }
+
+  .apps { display: grid; gap: 16px; }
+  @media (min-width: 760px) { .apps { grid-template-columns: 1fr 1fr; } }
+  .app { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .app:hover { border-color: var(--brand); transform: translateY(-3px); }
+  .app .row { display: flex; align-items: center; gap: 16px; }
+  .app img { width: 56px; height: 56px; border-radius: 14px; }
+  .app h3 { margin: 0; font: 600 21px/1.2 var(--display); }
+  .app .meta { display: flex; gap: 10px; margin-top: 6px; font: 500 12px var(--mono); color: var(--ink-muted); }
+  .app .meta b { font-weight: 500; color: var(--brand); }
+  .app p { margin: 0; color: var(--ink-muted); flex: 1; }
+  .app .go { font: 500 13px var(--mono); color: var(--brand); }
+  .app:hover .go { color: var(--accent); }
+
+  .principles { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (min-width: 760px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+  .principles div { background: var(--surface); padding: 30px 26px; }
+  .principles .n { font: 500 12px var(--mono); color: var(--brand); letter-spacing: .2em; }
+  .principles h3 { margin: 14px 0 8px; font: 600 19px/1.3 var(--display); }
+  .principles p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  .band { margin-top: 104px; position: relative; overflow: hidden; border-radius: 20px; padding: 56px 40px; background: #0D1117; border: 1px solid #30363D; color: #F5F7FA; display: grid; gap: 30px; align-items: center; }
+  @media (min-width: 860px) { .band { grid-template-columns: 1fr auto; } }
+  .band h2 { margin: 12px 0 10px; font: 600 clamp(26px, 3vw, 34px)/1.2 var(--display); letter-spacing: -.02em; }
+  .band p { margin: 0; color: #8B949E; max-width: 52ch; }
+  .band .label { color: #00D4FF; }
+  .band .btn.primary { --brand: #1E90FF; --on-brand: #0D1117; }
+  .band .codelines { position: absolute; right: 40px; top: 28px; width: 260px; opacity: .5; pointer-events: none; }
+  .band .codelines i { background: #30363D; }
+  @media (max-width: 859px) { .band .codelines { display: none; } }
+  .band > *:not(.codelines) { position: relative; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="./"><img src="favicon.svg" alt="">YFouassi</a>
-    <div class="links">
-      <a href="#applications">Applications</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a class="hide-sm" href="#applications">Applications</a>
+      <a class="hide-sm" href="#principes">Principes</a>
       <a href="/downloads/">Téléchargements</a>
-    </div>
-  </nav>
+    </nav>
+  </div>
+</header>
 
-  <header class="hero">
-    <h1>Des applications simples, pour le travail de tous les jours.</h1>
-    <p>Mots de passe, licences, dépenses : YFouassi crée des applications Windows et Android en français, qui fonctionnent avec votre propre serveur et gardent vos données chez vous.</p>
-    <div class="cta">
-      <a class="btn primary" href="/downloads/">Télécharger les applications</a>
-      <a class="btn" href="#applications">Découvrir</a>
-    </div>
-  </header>
+<main>
+  <div class="hero">
+    <svg class="watermark" viewBox="0 0 64 64" aria-hidden="true"><use href="#yf"/></svg>
+    <div class="wrap">
+      <div>
+        <span class="label">&lt; Code is my language /&gt;</span>
+        <h1><span>Building solutions.</span><span>Solving problems.</span><span class="grad">Creating value.</span></h1>
+        <p class="lead">Je conçois des applications Windows et Android utiles au quotidien : mots de passe, licences, dépenses. Simples à installer, en français, et vos données restent chez vous.</p>
+        <div class="cta">
+          <a class="btn primary" href="/downloads/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+            Télécharger les applications
+          </a>
+          <a class="btn" href="#applications">Voir les applications</a>
+        </div>
+      </div>
 
-  <section id="applications">
-    <h2 class="section">Applications</h2>
-    <p class="lead">Chaque application s'installe en quelques secondes sur Windows ou Android.</p>
-    <div class="grid">
-      <a class="app" href="/downloads/">
-        <img src="img/ypass.png" alt="">
-        <div><h3>YPass</h3><p class="plat">Windows · Android</p>
-        <p>Gestionnaire de mots de passe chiffré de bout en bout, avec un coffre commun à toute l'équipe et le remplissage automatique sur Android.</p></div>
-      </a>
-      <a class="app" href="/downloads/">
-        <img src="img/ylic.png" alt="">
-        <div><h3>YLic</h3><p class="plat">Windows · Android</p>
-        <p>Suivi des licences et abonnements par client et par matériel : échéances, rappels, renouvellements, exports Excel et PDF.</p></div>
-      </a>
-      <a class="app" href="/downloads/">
-        <img src="img/yserveur.svg" alt="">
-        <div><h3>Y Serveur</h3><p class="plat">Windows</p>
-        <p>Le serveur qui synchronise YLic et YPass entre vos appareils, avec la gestion des comptes, des droits et des sauvegardes.</p></div>
-      </a>
-      <a class="app" href="/downloads/">
-        <img src="img/ydep.svg" alt="">
-        <div><h3>YDep</h3><p class="plat">Android</p>
-        <p>Gestion des dépenses personnelles : portefeuilles, catégories, dettes, scan de reçus. En français, arabe et anglais.</p></div>
-      </a>
+      <figure class="editor" aria-label="Extrait de code présentant les applications YFouassi" style="margin:0">
+        <div class="bar"><i></i><i></i><i></i><span>apps.kt</span></div>
+<pre><code><span><span class="c">// Ce qui tourne en ce moment</span></span>
+<span><span class="k">val</span> apps = <span class="f">listOf</span>(</span>
+<span>    <span class="f">App</span>(<span class="s">"YPass"</span>, <span class="s">"Mots de passe"</span>),</span>
+<span>    <span class="f">App</span>(<span class="s">"YLic"</span>, <span class="s">"Licences"</span>),</span>
+<span>    <span class="f">App</span>(<span class="s">"Y Serveur"</span>, <span class="s">"Synchronisation"</span>),</span>
+<span>    <span class="f">App</span>(<span class="s">"YDep"</span>, <span class="s">"Dépenses"</span>),</span>
+<span>)</span>
+<span> </span>
+<span><span class="k">fun</span> <span class="f">main</span>() = apps.<span class="f">forEach</span> { it.<span class="f">ship</span>() }<span class="caret"></span></span></code></pre>
+      </figure>
     </div>
-  </section>
-
-  <div class="features">
-    <div><h3>Vos données chez vous</h3><p>La synchronisation passe par Y Serveur, installé sur votre propre PC, pas par un cloud tiers.</p></div>
-    <div><h3>Windows et Android</h3><p>La même application et la même interface sur l'ordinateur et le téléphone.</p></div>
-    <div><h3>Mises à jour automatiques</h3><p>YLic et YPass signalent les nouvelles versions et les installent en un clic.</p></div>
   </div>
 
-  <footer>
-    <span>© YFouassi</span>
-    <a href="/downloads/">Téléchargements</a>
-  </footer>
-</div>
+  <div class="wrap">
+    <section id="applications" aria-labelledby="t-apps">
+      <div class="head">
+        <div><span class="label">01 / Applications</span><h2 id="t-apps">Quatre outils, une même façon de travailler.</h2></div>
+        <p>Chaque application s'installe en quelques secondes sur Windows ou Android.</p>
+      </div>
+      <div class="apps">
+        <a class="app" href="/downloads/#ypass">
+          <div class="row"><img src="/img/ypass.png" alt=""><div><h3>YPass</h3><div class="meta"><b>v1.5.0</b><span>Windows · Android</span></div></div></div>
+          <p>Gestionnaire de mots de passe chiffré de bout en bout, avec un coffre commun à toute l'équipe et le remplissage automatique sur Android.</p>
+          <span class="go">Télécharger →</span>
+        </a>
+        <a class="app" href="/downloads/#ylic">
+          <div class="row"><img src="/img/ylic.png" alt=""><div><h3>YLic</h3><div class="meta"><b>v2.12.0</b><span>Windows · Android</span></div></div></div>
+          <p>Suivi des licences et abonnements par client et par matériel : échéances, rappels, renouvellements, exports Excel et PDF.</p>
+          <span class="go">Télécharger →</span>
+        </a>
+        <a class="app" href="/downloads/#yserveur">
+          <div class="row"><img src="/img/yserveur.svg" alt=""><div><h3>Y Serveur</h3><div class="meta"><b>v2.9.0</b><span>Windows</span></div></div></div>
+          <p>Le serveur qui synchronise YLic et YPass entre vos appareils, avec la gestion des comptes, des droits et des sauvegardes.</p>
+          <span class="go">Télécharger →</span>
+        </a>
+        <a class="app" href="/downloads/#ydep">
+          <div class="row"><img src="/img/ydep.svg" alt=""><div><h3>YDep</h3><div class="meta"><b>v1.0.0</b><span>Android</span></div></div></div>
+          <p>Gestion des dépenses personnelles : portefeuilles, catégories, dettes, scan de reçus. En français, arabe et anglais.</p>
+          <span class="go">Télécharger →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="principes" aria-labelledby="t-princ">
+      <div class="head">
+        <div><span class="label">02 / Principes</span><h2 id="t-princ">Ce qui guide chaque application.</h2></div>
+      </div>
+      <div class="principles">
+        <div><span class="n">01</span><h3>Vos données chez vous</h3><p>La synchronisation passe par Y Serveur, installé sur votre propre PC. Pas de cloud tiers.</p></div>
+        <div><span class="n">02</span><h3>Windows et Android</h3><p>La même application et la même interface sur l'ordinateur et sur le téléphone.</p></div>
+        <div><span class="n">03</span><h3>Toujours à jour</h3><p>YLic et YPass signalent les nouvelles versions et les installent en un clic.</p></div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="codelines" aria-hidden="true">
+        <i style="width:62%"></i><i style="width:84%;margin-left:12%"></i><i style="width:48%;margin-left:12%"></i><i style="width:70%;margin-left:24%"></i><i style="width:36%;margin-left:12%"></i><i style="width:22%"></i>
+      </div>
+      <div>
+        <span class="label">&gt;_ Prêt à installer</span>
+        <h2>Toutes les applications, au même endroit.</h2>
+        <p>Installeurs Windows et APK Android, avec la taille de chaque fichier et l'aide à l'installation.</p>
+      </div>
+      <a class="btn primary" href="/downloads/">Ouvrir les téléchargements</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/downloads/">Téléchargements</a><a href="https://github.com/yfouassi">GitHub</a></nav>
+  </div>
+</footer>
 </body>
 </html>
