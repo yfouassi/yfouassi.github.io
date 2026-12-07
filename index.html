@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YFouassi — Applications Windows et Android</title>
+<meta name="description" content="YFouassi conçoit des applications simples et fiables pour Windows et Android : YPass, YLic, Y Serveur et YDep.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #16181d; --muted: #5d6470; --line: #e3e6eb;
+    --accent: #2f5fe8; --accent-ink: #fff; --chip: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --card: #171a21; --text: #eceef2; --muted: #9aa2ae; --line: #262a33; --accent: #6b8cff; --accent-ink: #0b0d12; --chip: #20242d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  nav .links { display: flex; gap: 22px; font-size: 15px; }
+  nav .links a { text-decoration: none; color: var(--muted); }
+  nav .links a:hover { color: var(--text); }
+  .hero { padding: 64px 0 56px; }
+  .hero h1 { font-size: clamp(32px, 5.5vw, 54px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; max-width: 16ch; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 30px; max-width: 56ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 20px; border: 1px solid var(--line); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn:focus-visible, nav a:focus-visible, .app:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  h2.section { font-size: 26px; letter-spacing: -.02em; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 26px; }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .app { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .app:hover { border-color: var(--accent); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover { transform: none; } }
+  .app img { width: 60px; height: 60px; border-radius: 15px; flex: none; }
+  .app h3 { margin: 0; font-size: 19px; }
+  .app .plat { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .app p { margin: 0; color: var(--muted); font-size: 15px; }
+  .features { display: grid; gap: 16px; margin-top: 72px; }
+  @media (min-width: 720px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .features div { border-top: 2px solid var(--accent); padding-top: 14px; }
+  .features h3 { margin: 0 0 6px; font-size: 17px; }
+  .features p { margin: 0; color: var(--muted); font-size: 15px; }
+  section { padding-top: 24px; }
+  footer { margin-top: 80px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="favicon.svg" alt="">YFouassi</a>
+    <div class="links">
+      <a href="#applications">Applications</a>
+      <a href="/downloads/">Téléchargements</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Des applications simples, pour le travail de tous les jours.</h1>
+    <p>Mots de passe, licences, dépenses : YFouassi crée des applications Windows et Android en français, qui fonctionnent avec votre propre serveur et gardent vos données chez vous.</p>
+    <div class="cta">
+      <a class="btn primary" href="/downloads/">Télécharger les applications</a>
+      <a class="btn" href="#applications">Découvrir</a>
+    </div>
+  </header>
+
+  <section id="applications">
+    <h2 class="section">Applications</h2>
+    <p class="lead">Chaque application s'installe en quelques secondes sur Windows ou Android.</p>
+    <div class="grid">
+      <a class="app" href="/downloads/">
+        <img src="img/ypass.png" alt="">
+        <div><h3>YPass</h3><p class="plat">Windows · Android</p>
+        <p>Gestionnaire de mots de passe chiffré de bout en bout, avec un coffre commun à toute l'équipe et le remplissage automatique sur Android.</p></div>
+      </a>
+      <a class="app" href="/downloads/">
+        <img src="img/ylic.png" alt="">
+        <div><h3>YLic</h3><p class="plat">Windows · Android</p>
+        <p>Suivi des licences et abonnements par client et par matériel : échéances, rappels, renouvellements, exports Excel et PDF.</p></div>
+      </a>
+      <a class="app" href="/downloads/">
+        <img src="img/yserveur.svg" alt="">
+        <div><h3>Y Serveur</h3><p class="plat">Windows</p>
+        <p>Le serveur qui synchronise YLic et YPass entre vos appareils, avec la gestion des comptes, des droits et des sauvegardes.</p></div>
+      </a>
+      <a class="app" href="/downloads/">
+        <img src="img/ydep.svg" alt="">
+        <div><h3>YDep</h3><p class="plat">Android</p>
+        <p>Gestion des dépenses personnelles : portefeuilles, catégories, dettes, scan de reçus. En français, arabe et anglais.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <div class="features">
+    <div><h3>Vos données chez vous</h3><p>La synchronisation passe par Y Serveur, installé sur votre propre PC, pas par un cloud tiers.</p></div>
+    <div><h3>Windows et Android</h3><p>La même application et la même interface sur l'ordinateur et le téléphone.</p></div>
+    <div><h3>Mises à jour automatiques</h3><p>YLic et YPass signalent les nouvelles versions et les installent en un clic.</p></div>
+  </div>
+
+  <footer>
+    <span>© YFouassi</span>
+    <a href="/downloads/">Téléchargements</a>
+  </footer>
+</div>
+</body>
+</html>
