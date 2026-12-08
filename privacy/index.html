@@ -65,13 +65,16 @@
       </section>
 
       <section class="card">
-        <h2>3. Sauvegarde Google Drive (optionnelle)</h2>
+        <h2>3. Sauvegarde Google Drive &amp; API Google (optionnelle)</h2>
         <p>Dans YDep, vous pouvez choisir de lier votre compte Google pour sauvegarder et synchroniser vos données. Lorsque cette option est activée :</p>
         <ul>
-          <li>L'application accède uniquement à ses propres fichiers de sauvegarde dans votre espace Google Drive.</li>
-          <li>Vos données ne transitent jamais par un serveur intermédiaire appartenant à YFouassi.</li>
-          <li>Vous pouvez dissocier votre compte Google Drive à tout moment depuis <em>Paramètres → Cloud</em>.</li>
+          <li>L'application utilise uniquement le scope restreint <code>https://www.googleapis.com/auth/drive.appdata</code> et accède exclusivement à son dossier privé caché (<code>appDataFolder</code>) sur votre Google Drive, sans accès à vos autres fichiers Drive.</li>
+          <li>L'adresse e-mail associée sert uniquement à afficher le compte connecté dans les paramètres de l'application.</li>
+          <li>Vos données Google Drive ne transitent par aucun serveur appartenant à YFouassi, ne sont ni vendues, ni partagées à des tiers, ni utilisées à des fins publicitaires ou d'entraînement de modèles.</li>
+          <li>Vous pouvez révoquer l'accès à tout moment depuis <em>Paramètres → Cloud</em> dans l'application ou depuis les <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">autorisations de votre compte Google</a>.</li>
         </ul>
+        <p><strong>Conformité à la politique Google (Limited Use) :</strong> L'utilisation et le transfert vers toute autre application des informations reçues des API Google par YDep sont conformes à la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Politique relative aux données utilisateur des services API Google</a>, y compris les exigences d'utilisation limitée (<em>Limited Use</em>).</p>
+        <p lang="en"><em>YDep's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</em></p>
       </section>
 
       <section class="card">
