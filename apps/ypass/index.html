@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YPass — Gestionnaire de mots de passe · YFouassi</title>
+<meta name="description" content="YPass v1.5.0 : gestionnaire de mots de passe chiffré de bout en bout pour Windows et Android, synchronisé via Y Serveur.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <img class="logo-img only-dark" src="/img/yf-logo-horizontal-dark.svg" alt="YFouassi">
+      <img class="logo-img only-light" src="/img/yf-logo-horizontal-light.svg" alt="YFouassi">
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a href="/">Accueil</a>
+      <a href="/#applications">Applications</a>
+      <a href="/downloads/#ypass">Téléchargements</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/#applications">Applications</a><span>/</span><span>YPass</span></nav>
+
+  <section class="app-hero">
+    <div>
+      <div class="app-id">
+        <img src="/img/ypass.png" alt="Icône YPass">
+        <div>
+          <h1>YPass</h1>
+          <div class="app-meta"><b>v1.5.0</b><span>Windows · Android</span><span>Chiffrement E2E</span></div>
+        </div>
+      </div>
+      <p class="app-lead">Gestionnaire de mots de passe chiffré de bout en bout. Vos identifiants, notes sécurisées et clés TOTP restent chiffrés sur vos appareils ; Y Serveur ne voit jamais leur contenu.</p>
+      <a class="btn primary" href="#download">Télécharger YPass</a>
+    </div>
+
+    <div class="dl-box" id="download">
+      <h2>Téléchargements directs</h2>
+      <a class="file-btn primary" href="https://github.com/yfouassi/downloads/releases/download/ypass-v1.5.0/YPass-Setup-1.5.0.exe"><span>Windows (.exe)</span><small>12 Mo</small></a>
+      <a class="file-btn" href="https://github.com/yfouassi/downloads/releases/download/ypass-v1.5.0/YPass-1.5.0.apk"><span>Android (.apk)</span><small>28 Mo</small></a>
+      <a class="file-btn" href="https://github.com/yfouassi/downloads/releases/download/ypass-v1.5.0/YPass-1.5.0-armv7.apk"><span>Android 32 bits (ARMv7)</span><small>25 Mo</small></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Captures &amp; Aperçus</span>
+    <h2>Une interface claire sur ordinateur et mobile</h2>
+    <div class="shots">
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YPass — Coffre-fort</span></div>
+        <div class="shot-body">
+          <div class="mock-kpi"><span>Coffre principal · Déverrouillé</span><strong>48 identifiants</strong></div>
+          <div class="mock-card"><span>GitHub · yfouassi</span><span class="pill ok">TOTP</span></div>
+          <div class="mock-card"><span>Serveur Proxmox</span><span class="pill">SSH / Admin</span></div>
+          <div class="mock-card"><span>Messagerie pro</span><span class="pill ok">Fort</span></div>
+        </div>
+        <div class="shot-cap">Recherche instantanée, dossiers et indicateur de robustesse des mots de passe.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YPass — Générateur &amp; 2FA</span></div>
+        <div class="shot-body">
+          <div class="mock-card"><span class="mono">k9#Vp!42xQ@mR8zL</span><span class="pill ok">16 car.</span></div>
+          <div class="mock-card"><span>Code 2FA (TOTP)</span><span class="pill mono">482 910</span></div>
+          <div class="mock-card"><span>Verrouillage auto</span><span class="pill">Biométrie / PIN</span></div>
+        </div>
+        <div class="shot-cap">Générateur cryptographique personnalisable et codes 2FA intégrés avec minuteur.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YPass — Synchronisation</span></div>
+        <div class="shot-body">
+          <div class="mock-card"><span>Chiffrement local</span><span class="pill ok">AES-256-GCM</span></div>
+          <div class="mock-card"><span>Relais Y Serveur</span><span class="pill ok">Connecté</span></div>
+          <div class="mock-card"><span>Mises à jour auto</span><span class="pill">v1.5.0</span></div>
+        </div>
+        <div class="shot-cap">Synchronisation chiffrée entre Windows et Android via votre propre Y Serveur.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Fonctionnalités</span>
+    <h2>Pensé pour la sécurité et la rapidité</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><h3>Chiffrement zéro connaissance</h3><p>Les données sont chiffrées avant de quitter votre appareil. Seul votre mot de passe maître permet de les déchiffrer.</p></div>
+      <div class="feat-card"><h3>Synchronisation privée</h3><p>Synchronisez votre coffre entre Windows et Android sans cloud public grâce à Y Serveur hébergé chez vous.</p></div>
+      <div class="feat-card"><h3>Générateur &amp; TOTP intégrés</h3><p>Créez des mots de passe uniques et générez vos codes d'authentification à deux facteurs au même endroit.</p></div>
+      <div class="feat-card"><h3>Mises à jour en un clic</h3><p>Détection automatique des nouvelles versions depuis le dépôt officiel YFouassi.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/downloads/">Téléchargements</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a></nav>
+  </div>
+</footer>
+</body>
+</html>

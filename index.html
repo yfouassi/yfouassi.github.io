@@ -86,9 +86,8 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="YFouassi — accueil">
-      <svg aria-hidden="true"><use href="#yf"/></svg>
-      <span class="rule"></span>
-      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+      <img class="logo-img only-dark" src="/img/yf-logo-horizontal-dark.svg" alt="YFouassi">
+      <img class="logo-img only-light" src="/img/yf-logo-horizontal-light.svg" alt="YFouassi">
     </a>
     <nav class="nav" aria-label="Principale">
       <a class="hide-sm" href="#applications">Applications</a>
@@ -100,10 +99,14 @@
 
 <main>
   <div class="hero">
-    <svg class="watermark" viewBox="0 0 64 64" aria-hidden="true"><use href="#yf"/></svg>
+    <img class="watermark only-dark" src="/img/yf-mark.svg" alt="" aria-hidden="true">
+    <img class="watermark only-light" src="/img/yf-mark-light.svg" alt="" aria-hidden="true">
     <div class="wrap">
       <div>
-        <span class="label">&lt; Code is my language /&gt;</span>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <img src="/img/yf-avatar.svg" alt="YFouassi" style="width:42px;height:42px;border-radius:50%;">
+          <span class="label">&lt; Code is my language /&gt;</span>
+        </div>
         <h1><span>Building solutions.</span><span>Solving problems.</span><span class="grad">Creating value.</span></h1>
         <p class="lead">Je conçois des applications Windows et Android utiles au quotidien : mots de passe, licences, dépenses. Simples à installer, en français, et vos données restent chez vous.</p>
         <div class="cta">
@@ -137,25 +140,25 @@
         <p>Chaque application s'installe en quelques secondes sur Windows ou Android.</p>
       </div>
       <div class="apps">
-        <a class="app" href="/downloads/#ypass">
+        <a class="app" href="/apps/ypass/">
           <div class="row"><img src="/img/ypass.png" alt=""><div><h3>YPass</h3><div class="meta"><b>v1.5.0</b><span>Windows · Android</span></div></div></div>
           <p>Gestionnaire de mots de passe chiffré de bout en bout, avec un coffre commun à toute l'équipe et le remplissage automatique sur Android.</p>
-          <span class="go">Télécharger →</span>
+          <span class="go">Découvrir &amp; télécharger →</span>
         </a>
-        <a class="app" href="/downloads/#ylic">
+        <a class="app" href="/apps/ylic/">
           <div class="row"><img src="/img/ylic.png" alt=""><div><h3>YLic</h3><div class="meta"><b>v2.12.0</b><span>Windows · Android</span></div></div></div>
           <p>Suivi des licences et abonnements par client et par matériel : échéances, rappels, renouvellements, exports Excel et PDF.</p>
-          <span class="go">Télécharger →</span>
+          <span class="go">Découvrir &amp; télécharger →</span>
         </a>
-        <a class="app" href="/downloads/#yserveur">
+        <a class="app" href="/apps/yserveur/">
           <div class="row"><img src="/img/yserveur.svg" alt=""><div><h3>Y Serveur</h3><div class="meta"><b>v2.9.0</b><span>Windows</span></div></div></div>
           <p>Le serveur qui synchronise YLic et YPass entre vos appareils, avec la gestion des comptes, des droits et des sauvegardes.</p>
-          <span class="go">Télécharger →</span>
+          <span class="go">Découvrir &amp; télécharger →</span>
         </a>
-        <a class="app" href="/downloads/#ydep">
+        <a class="app" href="/apps/ydep/">
           <div class="row"><img src="/img/ydep.svg" alt=""><div><h3>YDep</h3><div class="meta"><b>v1.2.9</b><span>Android</span></div></div></div>
           <p>Gestion des dépenses personnelles : portefeuilles, catégories, dettes, scan de reçus. En français, arabe et anglais.</p>
-          <span class="go">Télécharger →</span>
+          <span class="go">Découvrir &amp; télécharger →</span>
         </a>
       </div>
     </section>

@@ -58,3 +58,54 @@ img, svg { display: block; }
 .foot a { color: var(--ink-muted); text-decoration: none; }
 .foot a:hover { color: var(--ink); }
 .foot nav { display: flex; gap: 22px; }
+
+
+/* Logo adaptatif clair/sombre */
+.logo-img { height: 34px; width: auto; }
+.only-light { display: none; }
+.only-dark { display: block; }
+@media (prefers-color-scheme: light) {
+  .only-light { display: block; }
+  .only-dark { display: none; }
+}
+
+/* Pages applications dédiées */
+.crumb { display: flex; align-items: center; gap: 8px; padding: 28px 0 8px; font: 500 13px var(--mono); color: var(--ink-muted); }
+.crumb a { color: var(--ink-muted); text-decoration: none; }
+.crumb a:hover { color: var(--ink); }
+.app-hero { display: grid; gap: 28px; align-items: center; padding: 28px 0 44px; border-bottom: 1px solid var(--line); }
+@media (min-width: 860px) { .app-hero { grid-template-columns: 1.2fr .8fr; } }
+.app-id { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.app-id img { width: 68px; height: 68px; border-radius: 16px; }
+.app-id h1 { margin: 0; font: 700 clamp(30px, 4vw, 44px)/1.1 var(--display); letter-spacing: -.03em; }
+.app-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font: 500 13px var(--mono); color: var(--ink-muted); }
+.app-meta b { color: var(--accent); background: color-mix(in srgb, var(--brand) 14%, transparent); padding: 3px 10px; border-radius: 999px; }
+.app-lead { font-size: 17px; color: var(--ink-muted); max-width: 56ch; margin: 0 0 24px; }
+.dl-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 10px; }
+.dl-box h2 { margin: 0 0 4px; font: 600 15px var(--mono); color: var(--ink-muted); text-transform: uppercase; letter-spacing: .12em; }
+.file-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 10px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; transition: border-color .15s, transform .15s; }
+.file-btn:hover { border-color: var(--brand); transform: translateY(-1px); }
+.file-btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.file-btn small { font: 500 12px var(--mono); opacity: .82; }
+
+.sec { padding-top: 64px; }
+.sec h2 { font: 600 clamp(22px, 3vw, 30px)/1.2 var(--display); letter-spacing: -.02em; margin: 10px 0 24px; }
+.feat-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.feat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.feat-card h3 { margin: 0 0 8px; font: 600 17px var(--display); }
+.feat-card p { margin: 0; font-size: 14.5px; color: var(--ink-muted); }
+
+/* Captures d'écran stylisées */
+.shots { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.shot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); font: 500 12px var(--mono); color: var(--ink-muted); }
+.shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.shot-body { padding: 18px; display: grid; gap: 10px; flex: 1; }
+.shot-cap { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-muted); }
+.mock-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.mock-kpi { background: linear-gradient(135deg, #1E90FF, #00D4FF); color: #fff; border-radius: 12px; padding: 14px; }
+.mock-kpi strong { display: block; font-size: 22px; line-height: 1.2; margin-top: 4px; }
+.pill { font: 600 11px var(--mono); padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+.pill.ok { background: rgba(46, 194, 126, .16); color: #2EC27E; }
+.pill.warn { background: rgba(255, 176, 32, .16); color: #FFB020; }
+.pill.exp { background: rgba(255, 92, 108, .16); color: #FF5C6C; }
