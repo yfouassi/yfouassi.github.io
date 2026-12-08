@@ -29,7 +29,7 @@ img, svg { display: block; }
 
 /* En-tête */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .logo svg { width: 34px; height: 34px; }
 .logo .rule { width: 1px; height: 30px; background: var(--line); }
@@ -61,7 +61,8 @@ img, svg { display: block; }
 
 
 /* Logo adaptatif clair/sombre */
-.logo-img { height: 34px; width: auto; }
+.logo-img { height: 56px; width: auto; }
+@media (max-width: 620px) { .logo-img { height: 44px; } }
 .only-light { display: none; }
 .only-dark { display: block; }
 @media (prefers-color-scheme: light) {
