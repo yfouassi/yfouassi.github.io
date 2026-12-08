@@ -13,11 +13,18 @@
 <link rel="stylesheet" href="/assets/yf.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+  </defs>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="YFouassi — accueil">
-      <img class="logo-img only-dark" src="/img/yf-logo-horizontal-dark.svg" alt="YFouassi">
-      <img class="logo-img only-light" src="/img/yf-logo-horizontal-light.svg" alt="YFouassi">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
     </a>
     <nav class="nav" aria-label="Principale">
       <a href="/">Accueil</a>

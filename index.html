@@ -86,8 +86,9 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="YFouassi — accueil">
-      <img class="logo-img only-dark" src="/img/yf-logo-horizontal-dark.svg" alt="YFouassi">
-      <img class="logo-img only-light" src="/img/yf-logo-horizontal-light.svg" alt="YFouassi">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
     </a>
     <nav class="nav" aria-label="Principale">
       <a class="hide-sm" href="#applications">Applications</a>
@@ -99,15 +100,10 @@
 
 <main>
   <div class="hero">
-    <img class="watermark only-dark" src="/img/yf-mark.svg" alt="" aria-hidden="true">
-    <img class="watermark only-light" src="/img/yf-mark-light.svg" alt="" aria-hidden="true">
+    <svg class="watermark" viewBox="0 0 64 64" aria-hidden="true"><use href="#yf"/></svg>
     <div class="wrap">
       <div>
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-          <img src="/img/yf-icon-brand.svg" alt="YFouassi" style="width:54px;height:54px;border-radius:14px;box-shadow:0 8px 24px rgba(30,144,255,.28);">
-          <img src="/img/yf-avatar.svg" alt="" style="width:54px;height:54px;border-radius:50%;border:2px solid var(--line);">
-          <span class="label">&lt; Code is my language /&gt;</span>
-        </div>
+        <span class="label">&lt; Code is my language /&gt;</span>
         <h1><span>Building solutions.</span><span>Solving problems.</span><span class="grad">Creating value.</span></h1>
         <p class="lead">Je conçois des applications Windows et Android utiles au quotidien : mots de passe, licences, dépenses. Simples à installer, en français, et vos données restent chez vous.</p>
         <div class="cta">
