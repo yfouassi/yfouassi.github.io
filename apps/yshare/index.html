@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YShare — Partage de fichiers en réseau local · YFouassi</title>
+<meta name="description" content="YShare v1.0.0 : envoyez et recevez des fichiers de tout type entre téléphones Android, Android TV, Google TV et PC Windows sur le même réseau, sans câble ni Internet. Mode invité par code QR.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
+<style>
+  /* Aperçu « radar » : l'appareil au centre, les appareils trouvés autour */
+  .mock-radar { position: relative; height: 150px; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, .14), transparent 62%), #0D1117; }
+  .mock-radar .ring { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(0, 212, 255, .22); border-radius: 50%; transform: translate(-50%, -50%); }
+  .mock-radar .sweep { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(0, 212, 255, .35), transparent 70deg); animation: spin 3.2s linear infinite; }
+  .mock-radar .me { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+    background: #161B22; border: 1.5px solid #1E90FF; display: grid; place-items: center; }
+  .mock-radar .me svg { width: 22px; height: 22px; }
+  .mock-radar .peer { position: absolute; font: 600 10px var(--mono); color: #F5F7FA; display: grid; justify-items: center; gap: 3px; }
+  .mock-radar .peer i { width: 24px; height: 24px; border-radius: 50%; background: #161B22; border: 1.5px solid #00D4FF; }
+  .mock-prog { height: 6px; border-radius: 6px; background: #30363D; overflow: hidden; }
+  .mock-prog b { display: block; height: 100%; width: 68%; background: linear-gradient(90deg, #1E90FF, #00D4FF); }
+  .mock-qr { display: block; width: 128px; height: 128px; margin: 2px auto 0; border-radius: 12px; background: #fff; padding: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .mock-radar .sweep { animation: none; } }
+  .file-btn + .file-btn { margin-top: 10px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <linearGradient id="ysg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1E90FF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+    <symbol id="ys" viewBox="0 0 64 64"><path d="M4,10h12l11.4,17.1 -5.1,10.3z M14,54H26L41.2,23.6H29.2Z M26.3,19.1L43.2,7.5L44.1,28.1Z" fill="url(#ysg)"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a href="/">Accueil</a>
+      <a href="/#applications">Applications</a>
+      <a href="/downloads/#yshare">Téléchargements</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/#applications">Applications</a><span>/</span><span>YShare</span></nav>
+
+  <section class="app-hero">
+    <div>
+      <div class="app-id">
+        <img src="/img/yshare.svg" alt="Icône YShare">
+        <div>
+          <h1>YShare</h1>
+          <div class="app-meta"><b>v1.0.0</b><span>Android 8+</span><span>Android TV · Google TV</span><span>Windows 10/11</span></div>
+        </div>
+      </div>
+      <p class="app-lead">Envoyez et recevez des fichiers de tout type entre vos téléphones, téléviseurs Android et PC Windows connectés au même réseau. Pas de câble, pas de compte, pas d'Internet : les fichiers vont directement d'un appareil à l'autre. Et pour un appareil sans YShare, le mode invité ouvre une page web par simple code QR.</p>
+    </div>
+
+    <div class="dl-box" id="download">
+      <h2>Téléchargement direct</h2>
+      <a class="file-btn primary" href="https://github.com/yfouassi/downloads/releases/download/yshare-v1.0.0/YShare-v1.0.0.apk"><span>Android et TV (.apk)</span><small>13 Mo</small></a>
+      <a class="file-btn" href="https://github.com/yfouassi/downloads/releases/download/yshare-v1.0.0/YShare-Setup-1.0.0.exe"><span>Windows (.exe)</span><small>37 Mo</small></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Captures &amp; Aperçus</span>
+    <h2>Trouver, toucher, envoyer</h2>
+    <div class="shots">
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YShare — Envoyer</span></div>
+        <div class="shot-body">
+          <div class="mock-radar" aria-hidden="true">
+            <span class="ring" style="width:60px;height:60px"></span>
+            <span class="ring" style="width:110px;height:110px"></span>
+            <span class="ring" style="width:160px;height:160px"></span>
+            <span class="sweep"></span>
+            <span class="me"><svg><use href="#ys"/></svg></span>
+            <span class="peer" style="left:14%;top:14%"><i></i>Salon TV</span>
+            <span class="peer" style="right:12%;top:30%"><i></i>Bureau</span>
+            <span class="peer" style="left:30%;bottom:6%"><i></i>Pixel</span>
+          </div>
+          <div class="mock-card"><span>Appareils trouvés</span><span class="pill ok">3 à proximité</span></div>
+        </div>
+        <div class="shot-cap">Les appareils YShare du réseau apparaissent d'eux-mêmes sur le radar. Touchez-en un pour lui envoyer vos fichiers.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YShare — Activité</span></div>
+        <div class="shot-body">
+          <div class="mock-card"><span>vacances-2026.mp4</span><span class="pill">De Pixel</span></div>
+          <div class="mock-prog" aria-hidden="true"><b></b></div>
+          <div class="mock-card"><span>Rapport.pdf</span><span class="pill ok">Terminé</span></div>
+          <div class="mock-card"><span>Photos (24)</span><span class="pill warn">En attente</span></div>
+        </div>
+        <div class="shot-cap">Demande d'acceptation, progression et débit en direct, annulation à tout moment, ouverture du fichier reçu en un geste.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YShare — Mode invité</span></div>
+        <div class="shot-body">
+          <svg class="mock-qr" viewBox="0 0 29 29" aria-hidden="true" shape-rendering="crispEdges"><g fill="#0D1117"><path d="M0 0h7v7H0zM22 0h7v7h-7zM0 22h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM23 1h5v5h-5zM1 23h5v5H1z"/><path d="M2 2h3v3H2zM24 2h3v3h-3zM2 24h3v3H2z"/><path d="M9 0h2v2H9zM13 1h3v1h-3zM9 4h1v3H9zM12 4h2v2h-2zM17 2h2v3h-2zM0 9h2v1H0zM3 10h3v2H3zM8 9h3v2H8zM18 9h3v1h-3zM23 9h2v2h-2zM26 10h3v1h-3zM1 14h2v3H1zM5 15h2v1H5zM22 13h3v2h-3zM27 14h2v3h-2zM9 18h2v2H9zM18 18h3v2h-3zM24 18h2v3h-2zM9 23h3v1H9zM14 22h2v3h-2zM19 23h3v2h-3zM25 25h2v2h-2zM10 26h2v3h-2zM17 27h4v1h-4zM22 27h1v2h-1z"/></g><rect x="10.5" y="10.5" width="8" height="8" rx="2" fill="#0D1117"/><use href="#ys" x="11.5" y="11.5" width="6" height="6"/></svg>
+          <div class="mock-card"><span>Code d'accès</span><span class="pill">6 caractères</span></div>
+        </div>
+        <div class="shot-cap">Un appareil sans YShare scanne le code QR : son navigateur suffit pour envoyer et télécharger des fichiers.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Fonctionnalités</span>
+    <h2>Le partage local, simplement</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><h3>Tous les fichiers</h3><p>Photos, vidéos, documents, APK, archives… de toute taille, plusieurs à la fois, sans perte de qualité et à la vitesse de votre Wi‑Fi.</p></div>
+      <div class="feat-card"><h3>Téléphone, TV et PC</h3><p>Android, Android TV et Google TV (navigation à la télécommande), et Windows avec glisser-déposer et icône dans la barre des tâches.</p></div>
+      <div class="feat-card"><h3>Mode invité</h3><p>Un serveur web intégré, protégé par un code renouvelé à chaque activation, pour échanger avec n'importe quel navigateur.</p></div>
+      <div class="feat-card"><h3>Vos réglages</h3><p>Nom de l'appareil, langue (français, arabe, anglais), dossier de réception et réception sans confirmation pour vos propres appareils.</p></div>
+      <div class="feat-card"><h3>Rien ne sort du réseau</h3><p>Aucun compte ni serveur : les fichiers passent directement d'un appareil à l'autre sur votre réseau local.</p></div>
+      <div class="feat-card"><h3>Toujours à jour</h3><p>YShare signale les nouvelles versions publiées ici et les installe après votre accord, une fois le fichier vérifié.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/downloads/">Téléchargements</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a></nav>
+  </div>
+</footer>
+</body>
+</html>
