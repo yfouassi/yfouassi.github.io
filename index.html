@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YFouassi — Developer</title>
-<meta name="description" content="YFouassi conçoit des applications Windows et Android : YPass, YLic, Y Serveur et YDep. Building solutions. Solving problems. Creating value.">
+<meta name="description" content="YFouassi conçoit des applications Windows et Android : YPass, YLic, Y Serveur, YDep et YForm. Building solutions. Solving problems. Creating value.">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,7 @@
 
   .apps { display: grid; gap: 16px; }
   @media (min-width: 760px) { .apps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 760px) { .apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .app { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
   .app:hover { border-color: var(--brand); transform: translateY(-3px); }
   .app .row { display: flex; align-items: center; gap: 16px; }
@@ -105,7 +106,7 @@
       <div>
         <span class="label">&lt; Code is my language /&gt;</span>
         <h1><span>Building solutions.</span><span>Solving problems.</span><span class="grad">Creating value.</span></h1>
-        <p class="lead">Je conçois des applications Windows et Android utiles au quotidien : mots de passe, licences, dépenses. Simples à installer, en français, et vos données restent chez vous.</p>
+        <p class="lead">Je conçois des applications Windows et Android utiles au quotidien : mots de passe, licences, dépenses, formulaires. Simples à installer, en français, et vos données restent chez vous.</p>
         <div class="cta">
           <a class="btn primary" href="/downloads/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
@@ -123,6 +124,7 @@
 <span>    <span class="f">App</span>(<span class="s">"YLic"</span>, <span class="s">"Licences"</span>),</span>
 <span>    <span class="f">App</span>(<span class="s">"Y Serveur"</span>, <span class="s">"Synchronisation"</span>),</span>
 <span>    <span class="f">App</span>(<span class="s">"YDep"</span>, <span class="s">"Dépenses"</span>),</span>
+<span>    <span class="f">App</span>(<span class="s">"YForm"</span>, <span class="s">"Formulaires"</span>),</span>
 <span>)</span>
 <span> </span>
 <span><span class="k">fun</span> <span class="f">main</span>() = apps.<span class="f">forEach</span> { it.<span class="f">ship</span>() }<span class="caret"></span></span></code></pre>
@@ -133,7 +135,7 @@
   <div class="wrap">
     <section id="applications" aria-labelledby="t-apps">
       <div class="head">
-        <div><span class="label">01 / Applications</span><h2 id="t-apps">Quatre outils, une même façon de travailler.</h2></div>
+        <div><span class="label">01 / Applications</span><h2 id="t-apps">Cinq outils, une même façon de travailler.</h2></div>
         <p>Chaque application s'installe en quelques secondes sur Windows ou Android.</p>
       </div>
       <div class="apps">
@@ -157,6 +159,11 @@
           <p>Gestion des dépenses personnelles : portefeuilles, catégories, dettes, scan de reçus. En français, arabe et anglais.</p>
           <span class="go">Découvrir &amp; télécharger →</span>
         </a>
+        <a class="app" href="/apps/yform/">
+          <div class="row"><img src="/img/yform.svg" alt=""><div><h3>YForm</h3><div class="meta"><b>v1.2.0</b><span>Android</span></div></div></div>
+          <p>Formulaires mobiles hors ligne : modèles, signature, photos, export PDF et CSV. Remplit aussi vos propres PDF en détectant les zones à compléter.</p>
+          <span class="go">Découvrir &amp; télécharger →</span>
+        </a>
       </div>
     </section>
 
@@ -167,7 +174,7 @@
       <div class="principles">
         <div><span class="n">01</span><h3>Vos données chez vous</h3><p>La synchronisation passe par Y Serveur, installé sur votre propre PC. Pas de cloud tiers.</p></div>
         <div><span class="n">02</span><h3>Windows et Android</h3><p>La même application et la même interface sur l'ordinateur et sur le téléphone.</p></div>
-        <div><span class="n">03</span><h3>Toujours à jour</h3><p>YLic et YPass signalent les nouvelles versions et les installent en un clic.</p></div>
+        <div><span class="n">03</span><h3>Toujours à jour</h3><p>YLic, YPass, YDep et YForm signalent les nouvelles versions et les installent en un clic.</p></div>
       </div>
     </section>
 

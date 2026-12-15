@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YForm — Formulaires mobiles hors ligne · YFouassi</title>
+<meta name="description" content="YForm v1.2.0 : formulaires mobiles hors ligne pour Android — créez vos modèles, remplissez sur le terrain, signez, photographiez, remplissez vos propres PDF et exportez en PDF ou CSV.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
+<style>
+  /* Aperçu « PDF » : une page blanche avec des zones détectées */
+  .mock-pdf { background: #fff; color: #161B22; border-radius: 10px; padding: 14px 16px; display: grid; gap: 9px; font-size: 12.5px; }
+  .mock-pdf .ln { display: flex; align-items: center; gap: 8px; }
+  .mock-pdf .zone { flex: 1; height: 18px; border: 1.5px solid #00CEC9; background: rgba(0, 206, 201, .14); border-radius: 5px; font: 600 10px var(--mono); color: #00A8A3; padding: 1px 6px; overflow: hidden; white-space: nowrap; }
+  .mock-pdf .box { width: 14px; height: 14px; border: 1.5px solid #00CEC9; background: rgba(0, 206, 201, .14); border-radius: 3px; }
+  .mock-kpi.yf { background: linear-gradient(135deg, #6C5CE7, #FD79A8); }
+  .mock-bars { display: flex; align-items: flex-end; gap: 6px; height: 46px; padding: 4px 2px 0; }
+  .mock-bars i { flex: 1; border-radius: 5px 5px 2px 2px; background: color-mix(in srgb, #6C5CE7 30%, transparent); }
+  .mock-bars i.on { background: #6C5CE7; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a href="/">Accueil</a>
+      <a href="/#applications">Applications</a>
+      <a href="/downloads/#yform">Téléchargements</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/#applications">Applications</a><span>/</span><span>YForm</span></nav>
+
+  <section class="app-hero">
+    <div>
+      <div class="app-id">
+        <img src="/img/yform.svg" alt="Icône YForm">
+        <div>
+          <h1>YForm</h1>
+          <div class="app-meta"><b>v1.2.0</b><span>Android 8+</span><span>Hors ligne</span></div>
+        </div>
+      </div>
+      <p class="app-lead">Formulaires mobiles pour le terrain : créez vos modèles, remplissez-les sans connexion, faites signer, ajoutez des photos et exportez en PDF. Importez aussi vos propres PDF : YForm repère les zones à remplir et produit le document d'origine rempli.</p>
+    </div>
+
+    <div class="dl-box" id="download">
+      <h2>Téléchargement direct</h2>
+      <a class="file-btn primary" href="https://github.com/yfouassi/downloads/releases/download/yform-v1.2.0/YForm-v1.2.0.apk"><span>Android (.apk)</span><small>7,8 Mo</small></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Captures &amp; Aperçus</span>
+    <h2>Du modèle au PDF signé, sans réseau</h2>
+    <div class="shots">
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YForm — Tableau de bord</span></div>
+        <div class="shot-body">
+          <div class="mock-kpi yf"><span>Cette semaine</span><strong>15 soumissions</strong></div>
+          <div class="mock-bars" aria-hidden="true"><i style="height:30%"></i><i class="on" style="height:90%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:25%"></i><i style="height:70%"></i><i style="height:50%"></i></div>
+          <div class="mock-card"><span>Brouillons</span><span class="pill warn">9 en cours</span></div>
+        </div>
+        <div class="shot-cap">Compteurs animés, activité sur 7 jours, répartition par modèle et dernières soumissions.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YForm — Votre PDF</span></div>
+        <div class="shot-body">
+          <div class="mock-pdf" aria-hidden="true">
+            <div class="ln">Nom :<span class="zone">Nom</span></div>
+            <div class="ln">Email :<span class="zone">Email</span></div>
+            <div class="ln">Membre ?<span class="box"></span>Oui<span class="box"></span>Non</div>
+            <div class="ln">Signature<span class="zone">Signature</span></div>
+          </div>
+          <div class="mock-card"><span>Zones détectées</span><span class="pill ok">13 champs</span></div>
+        </div>
+        <div class="shot-cap">Lignes, pointillés, cases et cadres vides deviennent des champs, avec le bon libellé et le bon type.</div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YForm — Remplissage &amp; Export</span></div>
+        <div class="shot-body">
+          <div class="mock-card"><span>Signature au doigt</span><span class="pill ok">Signé</span></div>
+          <div class="mock-card"><span>Photo du chantier</span><span class="pill">Galerie</span></div>
+          <div class="mock-card"><span>Export</span><span class="pill ok">PDF · CSV</span></div>
+        </div>
+        <div class="shot-cap">Barre de progression, champs obligatoires, brouillons, puis export PDF par soumission ou CSV par modèle.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Fonctionnalités</span>
+    <h2>Tout ce qu'il faut pour collecter sur le terrain</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><h3>Éditeur de modèles</h3><p>16 types de champs : texte, nombre, date, choix, note, curseur, signature, photo… avec champs obligatoires et aperçu en direct.</p></div>
+      <div class="feat-card"><h3>Vos propres PDF</h3><p>Importez un PDF : ses champs interactifs sont repris, ou YForm détecte les zones à remplir. L'export rend le PDF d'origine rempli.</p></div>
+      <div class="feat-card"><h3>100 % hors ligne</h3><p>Modèles, réponses, photos et signatures restent sur le téléphone. Sauvegarde et restauration en fichier JSON.</p></div>
+      <div class="feat-card"><h3>Toujours à jour</h3><p>YForm signale les nouvelles versions publiées ici et les installe en un clic, après vérification du fichier.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/downloads/">Téléchargements</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a></nav>
+  </div>
+</footer>
+</body>
+</html>
