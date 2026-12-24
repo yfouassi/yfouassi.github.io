@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YNet — Outils réseau pour Android · YFouassi</title>
+<meta name="description" content="YNet v1.0.0 : scanner du réseau local, ping, ports, DNS, traceroute, Wi-Fi, débit, SSH et Wake-on-LAN sur Android. Sans compte ni publicité.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
+<script src="/assets/versions.js" defer></script>
+<style>
+  .shot.wide { grid-column: 1 / -1; }
+  .shot-body img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .shot-body img.phone { max-width: 320px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a class="hide-sm" href="/">Accueil</a>
+      <a class="hide-sm" href="/#applications">Applications</a>
+      <a href="/downloads/#ynet">Téléchargements</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/#applications">Applications</a><span>/</span><span>YNet</span></nav>
+
+  <section class="app-hero">
+    <div>
+      <div class="app-id">
+        <img src="/img/ynet.svg" alt="Icône YNet">
+        <div>
+          <h1>YNet</h1>
+          <div class="app-meta"><b>v1.0.0</b><span>Android 11+</span><span>14 langues</span></div>
+        </div>
+      </div>
+      <p class="app-lead">Voyez les appareils connectés à votre réseau, trouvez l'origine d'une panne et administrez vos machines depuis votre téléphone. YNet fonctionne sans compte, sans publicité et le plus souvent sans Internet.</p>
+    </div>
+
+    <div class="dl-box" id="download">
+      <h2>Téléchargement direct</h2>
+      <a class="file-btn primary" href="https://github.com/yfouassi/downloads/releases/download/ynet-v1.0.0/YNet-v1.0.0.apk"><span>Android (.apk)</span><small>9 Mo</small></a>
+      <p style="margin:14px 0 0;font-size:.85rem;color:var(--ink-muted)">À utiliser uniquement sur les réseaux qui vous appartiennent ou que vous avez le droit de tester.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Captures &amp; Aperçus</span>
+    <h2>Les outils réseau, dans la poche</h2>
+    <div class="shots">
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YNet — Outils</span></div>
+        <div class="shot-body"><img class="phone" src="/img/ynet-outils.png" width="822" height="1782" loading="lazy" alt="Liste des outils de YNet : ping, scanner de ports, traceroute, DNS, test de débit, Wi-Fi"></div>
+        <div class="shot-cap">Ping, ports, traceroute, DNS, débit et Wi-Fi : chaque outil enregistre ses résultats sur le téléphone.</div>
+      </article>
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YNet — Port accessible</span></div>
+        <div class="shot-body"><img class="phone" src="/img/ynet-port.png" width="822" height="1782" loading="lazy" alt="Vérification d'un port depuis Internet dans YNet"></div>
+        <div class="shot-cap">Vérifiez qu'un port de votre box est joignable de l'extérieur, par exemple pour un NAS ou une caméra.</div>
+      </article>
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YNet — Calculateur IP</span></div>
+        <div class="shot-body"><img class="phone" src="/img/ynet-calcul.png" width="822" height="1782" loading="lazy" alt="Calculateur IP de YNet : réseau, masque, diffusion et plage d'adresses"></div>
+        <div class="shot-cap">Le calculateur IPv4 et IPv6 donne le réseau, le masque, la diffusion et la plage utilisable.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Fonctionnalités</span>
+    <h2>Comprendre, vérifier, administrer</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><h3>Scanner du réseau</h3><p>Appareils connectés, noms, fabricants et services. YNet indique la fiabilité de chaque déduction.</p></div>
+      <div class="feat-card"><h3>Surveillance</h3><p>Recevez une alerte quand un appareil inconnu arrive sur un réseau que vous surveillez. Android peut retarder les analyses en arrière-plan.</p></div>
+      <div class="feat-card"><h3>Administration</h3><p>Terminal SSH, réveil à distance (Wake-on-LAN) et suivi du processeur, de la mémoire et des disques par SSH, SNMP ou HTTPS.</p></div>
+      <div class="feat-card"><h3>Wi-Fi et réseau mobile</h3><p>Signal, réseaux voisins, canaux encombrés, opérateur et technologie mobile.</p></div>
+      <div class="feat-card"><h3>Vos données chez vous</h3><p>Tout reste sur le téléphone. Mots de passe et clés SSH sont chiffrés par Android. <a href="/privacy/#ynet">En savoir plus</a></p></div>
+      <div class="feat-card"><h3>Toujours à jour</h3><p>YNet signale les nouvelles versions publiées ici. Rien ne s'installe sans votre accord.</p></div>
+    </div>
+    <p style="margin:18px 0 0;font-size:14.5px;color:var(--ink-muted)">Première version : elle a été essayée sur un téléphone sous Android 17. Certaines fonctions, comme SSH, SNMP et le réveil à distance, n'ont été testées que sur ordinateur.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/downloads/">Téléchargements</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a></nav>
+  </div>
+</footer>
+</body>
+</html>

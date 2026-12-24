@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Règles de confidentialité — YFouassi &amp; YDep</title>
-<meta name="description" content="Politique de confidentialité publique des applications YFouassi (YDep, YPass, YLic, Y Serveur, YTask).">
+<meta name="description" content="Politique de confidentialité publique des applications YFouassi (YDep, YPass, YLic, Y Serveur, YTask, YNet).">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,11 +52,11 @@
     <article class="policy">
       <span class="label">Confidentialité</span>
       <h1>Règles de confidentialité</h1>
-      <p class="updated">Dernière mise à jour : 24 décembre 2026 · Applications YFouassi (YDep, YTask)</p>
+      <p class="updated">Dernière mise à jour : 24 décembre 2026 · Applications YFouassi (YDep, YTask, YNet)</p>
 
       <section class="card">
         <h2>1. Principe général</h2>
-        <p>Les applications développées par <strong>YFouassi</strong> (notamment <strong>YDep</strong>) sont conçues dans le respect strict de votre vie privée. Aucune donnée personnelle ou financière n'est vendue, louée, partagée à des fins publicitaires ou collectée sur des serveurs tiers. Seule exception : la synchronisation facultative de YTask, décrite au point 5.</p>
+        <p>Les applications développées par <strong>YFouassi</strong> (notamment <strong>YDep</strong>) sont conçues dans le respect strict de votre vie privée. Aucune donnée personnelle ou financière n'est vendue, louée, partagée à des fins publicitaires ou collectée sur des serveurs tiers. Deux précisions : la synchronisation facultative de YTask est décrite au point 5, et les services extérieurs interrogés par YNet au point 6.</p>
       </section>
 
       <section class="card">
@@ -99,8 +99,19 @@
         </ul>
       </section>
 
+      <section class="card" id="ynet">
+        <h2>6. YNet : services extérieurs</h2>
+        <p>Vos réseaux, appareils, notes et historiques restent <strong>sur votre téléphone</strong>. Les mots de passe et clés SSH sont chiffrés par Android Keystore. YNet contacte un service extérieur dans ces cas :</p>
+        <ul>
+          <li><strong>À votre demande</strong> : ipify.org (IP publique), ipwho.is ou ipapi.co (localisation d'une IP), ifconfig.co (vérification d'un port), speed.cloudflare.com (test de débit), wireshark.org (liste des fabricants) et les serveurs que vous saisissez.</li>
+          <li><strong>Une fois par jour</strong> : yfouassi.github.io, hébergé par GitHub, pour savoir si une nouvelle version existe. Cette recherche se désactive dans <em>Paramètres → À propos</em>.</li>
+        </ul>
+        <p>Comme tout site web, ces services voient votre adresse IP. YNet ne leur envoie ni la liste de vos appareils, ni vos mots de passe.</p>
+        <p>L'autorisation de localisation est exigée par Android pour lire le nom du Wi-Fi et les réseaux voisins. YNet n'enregistre et n'envoie pas votre position.</p>
+      </section>
+
       <section class="card">
-        <h2>6. Suppression des données &amp; contact</h2>
+        <h2>7. Suppression des données &amp; contact</h2>
         <p>Vous gardez le contrôle total de vos informations : vous pouvez modifier ou supprimer vos entrées, retirer votre photo de profil, exporter vos données ou désinstaller l'application pour supprimer les données locales.</p>
         <p>Pour toute question concernant ces règles de confidentialité, vous pouvez contacter le développeur via <a href="https://github.com/yfouassi">github.com/yfouassi</a>.</p>
       </section>
