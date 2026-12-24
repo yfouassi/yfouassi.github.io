@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YTask — Vos tâches sur Android et Windows · YFouassi</title>
+<meta name="description" content="YTask v1.6.2 : gestionnaire de tâches pour Android et Windows. Listes, sous-tâches, rappels, pièces jointes, widget personnalisable et synchronisation facultative entre vos appareils.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/yf.css">
+<style>
+  .foot nav { flex-wrap: wrap; }
+  .shot.wide { grid-column: 1 / -1; }
+  .shot-body img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .shot-body img.phone { max-width: 320px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="yfg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+    <symbol id="yf" viewBox="0 0 64 64"><path d="M4 10h12l11.4 17.1-5.1 10.3zM36 10h24l-4 8H44l-4.5 9H54l-3.5 7H36L26 54H14z" fill="url(#yfg)"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="YFouassi — accueil">
+      <svg aria-hidden="true"><use href="#yf"/></svg>
+      <span class="rule"></span>
+      <span><b>YFouassi</b><small>DEVELOPER</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a class="hide-sm" href="/">Accueil</a>
+      <a class="hide-sm" href="/#applications">Applications</a>
+      <a href="/downloads/#ytask">Téléchargements</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/#applications">Applications</a><span>/</span><span>YTask</span></nav>
+
+  <section class="app-hero">
+    <div>
+      <div class="app-id">
+        <img src="/img/ytask.png" alt="Icône YTask">
+        <div>
+          <h1>YTask</h1>
+          <div class="app-meta"><b>v1.6.2</b><span>Android 8+</span><span>Windows 10/11</span></div>
+        </div>
+      </div>
+      <p class="app-lead">Notez vos tâches, classez-les et recevez vos rappels à l'heure. YTask fonctionne hors ligne et sans compte. Pour retrouver les mêmes tâches sur votre téléphone et votre PC, créez un compte gratuit avec votre e-mail.</p>
+    </div>
+
+    <div class="dl-box" id="download">
+      <h2>Téléchargement direct</h2>
+      <a class="file-btn primary" href="https://github.com/yfouassi/ytask-releases/releases/download/v1.6.2/YTask-1.6.2.apk"><span>Android (.apk)</span><small>4,4 Mo</small></a>
+      <a class="file-btn" href="https://github.com/yfouassi/ytask-releases/releases/download/v1.6.2/YTask-1.6.2.exe"><span>Windows (.exe)</span><small>92 Mo</small></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Captures &amp; Aperçus</span>
+    <h2>La même application partout</h2>
+    <div class="shots">
+      <article class="shot wide">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YTask — Windows</span></div>
+        <div class="shot-body"><img src="/img/ytask-windows.webp" width="1280" height="820" alt="YTask sur Windows : les listes à gauche, les tâches au centre et la tâche ouverte à droite"></div>
+        <div class="shot-cap">Sur PC, vos listes, vos tâches et la tâche ouverte tiennent sur le même écran. Des raccourcis clavier évitent la souris.</div>
+      </article>
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YTask — Android</span></div>
+        <div class="shot-body"><img class="phone" src="/img/ytask-android.webp" width="400" height="760" loading="lazy" alt="Accueil de YTask sur Android : tâches en retard, du jour et de demain"></div>
+        <div class="shot-cap">Sur le téléphone, glissez une tâche pour la terminer ou la supprimer. Vous pouvez toujours annuler.</div>
+      </article>
+      <article class="shot">
+        <div class="shot-bar"><i></i><i></i><i></i><span>YTask — Widget</span></div>
+        <div class="shot-body"><img class="phone" src="/img/ytask-widget.webp" width="400" height="760" loading="lazy" alt="Réglages du widget YTask : couleur, opacité, taille du texte et contenu"></div>
+        <div class="shot-cap">Le widget affiche vos tâches sur l'écran d'accueil. Couleur, opacité, taille du texte et contenu se règlent avec un aperçu en direct.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="label">Fonctionnalités</span>
+    <h2>Tout ce qu'il faut pour ne rien oublier</h2>
+    <div class="feat-grid">
+      <div class="feat-card"><h3>Tâches et listes</h3><p>Sous-tâches, priorités, tags, échéances et recherche. Les tâches en retard et du jour passent en premier.</p></div>
+      <div class="feat-card"><h3>Rappels sur Android</h3><p>Une notification à l'heure prévue, 10 minutes, 1 heure ou 1 jour avant, même quand l'application est fermée.</p></div>
+      <div class="feat-card"><h3>Pièces jointes</h3><p>Ajoutez photos et documents à une tâche, jusqu'à 5 Mo par fichier.</p></div>
+      <div class="feat-card"><h3>Hors ligne d'abord</h3><p>Tout s'enregistre sur l'appareil. Avec un compte, les changements partent dès que la connexion revient.</p></div>
+      <div class="feat-card"><h3>Compte facultatif</h3><p>Sans compte, vos tâches restent sur l'appareil. Avec un compte, elles sont stockées en ligne chez Google (Firebase). <a href="/privacy/#ytask">En savoir plus</a></p></div>
+      <div class="feat-card"><h3>Toujours à jour</h3><p>YTask signale les nouvelles versions et vérifie le fichier. Rien ne s'installe sans votre accord.</p></div>
+    </div>
+    <p style="margin:18px 0 0;font-size:14.5px;color:var(--ink-muted)">La connexion à Google Tasks, visible dans l'application, n'est pas encore ouverte au public : Google la limite pour l'instant au compte du développeur.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap sig">
+    <span><span class="p">&gt;_</span>Building solutions. Solving problems. Creating value. — YFouassi</span>
+    <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/downloads/">Téléchargements</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a></nav>
+  </div>
+</footer>
+</body>
+</html>
