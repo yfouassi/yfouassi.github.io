@@ -57,7 +57,7 @@ img, svg { display: block; }
 .foot .sig .p { color: var(--accent); margin-right: 8px; }
 .foot a { color: var(--ink-muted); text-decoration: none; }
 .foot a:hover { color: var(--ink); }
-.foot nav { display: flex; gap: 22px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 
 /* Logo adaptatif clair/sombre */
